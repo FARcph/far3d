@@ -22,9 +22,9 @@
   var H = {
     fabula: ['Hos FAR i Fabula', 'Hos os i Fabula', 'Restauranten i Kulturhuset Fabula på Grønttorvet.'],
     palme: ['Palmehuset', 'Palmehuset', 'Drivhuset ved Kulturhuset Fabula. Åbent fra april til oktober.'],
-    lev: ['Levering', 'Levering', 'Vi leverer, når I er flere end 15. Transport koster 500 kr.'],
+    lev: ['Levering', 'Levering', 'Vi leverer fra 15 personer. Transport koster 500 kr. i København.'],
     hent: ['Afhentning', 'Afhentning', 'I henter maden i vores restaurant i Valby.'],
-    andet: ['Et andet sted', 'Et andet sted', 'Vi kommer med maden og kokkene.'],
+    andet: ['Et andet sted', 'Et andet sted', 'Vi kommer med maden og kokkene. Transport koster 500 kr. i København og 1.000 kr. længere væk.'],
     ved: ['Ved ikke endnu', 'Ved ikke endnu', '']
   };
   var PERIODE = 'Ligger datoen ikke fast, så skriv en periode.';
@@ -53,7 +53,7 @@
     julefrokost: {navn:'Julefrokost', trin:[
       {f:'Antal gaester', q:'Hvor mange bliver I?', h:'Julemenuen er til grupper fra 8 personer.'},
       {f:'Dato og tidsrum', q:'Hvornår vil I holde julefrokost?'},
-      {f:'Hvor', q:'Hos os eller hos jer?', valg:[['Hos FAR i Fabula','Hos os','I vores restaurant i Kulturhuset Fabula.'], ['Levering','Hos jer','Vi leverer, når I er flere end 15. Transport koster 500 kr.']]},
+      {f:'Hvor', q:'Hos os eller hos jer?', valg:[['Hos FAR i Fabula','Hos os','I vores restaurant i Kulturhuset Fabula.'], ['Levering','Hos jer','Vi leverer fra 15 personer. Transport koster 500 kr. i København.']]},
       {f:'Tilbud paa drikkepakker', q:'Skal vi sende et tilbud på drikkepakker?', h:'Vi har tre drikkepakker, også en uden alkohol.', valg:JANEJ},
       {f:'Besked', q:'Er der mere, vi skal vide?', h:'Fx allergier.'}
     ]},
@@ -203,7 +203,7 @@
     function tegn(t){
       var x = felt[t.f];
       x.lbl.textContent = t.q;
-      if (t.f === 'Besked') x.c.value = x.c.value.replace(/^Ydelse: [^.]*\.\s*/, '');
+      if (t.f === 'Besked') x.c.value = x.c.value.replace(/^(Ydelse|Anledning): [^.]*\.\s*/, '');
       x.hint.textContent = t.h || ''; x.hint.hidden = !t.h;
       var gl = x.boks.querySelector('.trin-valg'); if (gl) gl.remove();
       if (x.c.type !== 'hidden') {
@@ -308,6 +308,17 @@
       try { (window.dataLayer = window.dataLayer || []).push({event:'far_formular_send', far_ydelse:ydelse.value}); } catch (e2) {}
     });
 
+    // Knapper på siden, der allerede siger, hvad det drejer sig om (fx Bryllup på /catering), besvarer det første spørgsmål.
+    document.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('[data-anl-navn]');
+      if (!a || !side.start) return;
+      var navn = a.getAttribute('data-anl-navn'), o = side.start.valg.filter(function(v){ return v[0] === navn; })[0];
+      if (!o) return;
+      var x = hent(side.start); x.c.value = o[0]; svar[side.start.f] = o[0];
+      if (o[3]) flow = o[3];
+      ydelse.value = ydelseNavn(); vaagen = true;
+      liste = trinliste(); vis(liste.length > 1 ? 1 : 0);
+    });
     liste = trinliste();
     ydelse.value = ydelseNavn();
     form.classList.add('far-trin');
