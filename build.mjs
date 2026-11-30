@@ -41,3 +41,6 @@ for (const [name, code] of Object.entries(entries)) {
 const css = (await fs.readFile('src/style.css', 'utf8')).replace(/\s*\n\s*/g, '');
 await fs.writeFile('dist/far3d.css', css + '\n');
 for (const f of await fs.readdir('dist')) console.log(f, (await fs.stat('dist/' + f)).size);
+
+// Forespørgselsformularen (ét spørgsmål ad gangen), hentes af embed'en i komponenten FAR Forespørgsel
+await esbuild.build({ entryPoints: ['src/formular.js'], bundle: false, minify: true, format: 'iife', outfile: 'dist/far-formular.js', logLevel: 'warning', legalComments: 'none', charset: 'utf8' });
