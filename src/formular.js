@@ -57,7 +57,7 @@
       {f:'Tilbud paa drikkepakker', q:'Skal vi sende et tilbud på drikkepakker?', h:'Vi har tre drikkepakker, også en uden alkohol.', valg:JANEJ},
       {f:'Besked', q:'Er der mere, vi skal vide?', h:'Fx allergier.'}
     ]},
-    teambuilding: {navn:'En dag hos FAR', trin:[
+    teambuilding: {navn:'En dag i køkkenet', trin:[
       {f:'Antal gaester', q:'Hvor mange bliver I?', h:CIRKA},
       {f:'Dato og tidsrum', q:'Hvilken dag passer jer?', h:PERIODE},
       {f:'Workshop', ny:1, q:'Hvilken køkkenworkshop vil I lave?', h:'Workshoppen er et afbræk efter frokost.', valg:[['Kimchi','Kimchi'], ['Sauerkraut','Sauerkraut'], ['Syltning','Syltning'], ['Kondimenter','Kondimenter'], ['Grøntsagssmagning','Grøntsagssmagning'], ['Ved ikke endnu','Ved ikke endnu']]},
@@ -120,13 +120,13 @@
       ['Bryllup', 'Bryllup', '', 'bryllup'],
       ['Julefrokost', 'Julefrokost', '', 'julefrokost'],
       ['Oplæg og workshops', 'Oplæg og workshops', 'Kompetenceudvikling for medarbejdere', 'kompetence'],
-      ['En dag hos FAR', 'En dag hos FAR', 'Teambuilding med køkkenworkshop', 'teambuilding'],
+      ['En dag i køkkenet', 'En dag i køkkenet', 'Regenerativ teambuilding', 'teambuilding'],
       ['Mødeforplejning', 'Mødeforplejning', 'Kaffe, morgenmad og frokost til mødet', 'moede'],
       ['Frokostordning', 'Frokostordning', 'Frokost til arbejdspladsen', 'frokost'],
       ['Arrangement', 'Talk, workshop eller festival', 'Til arrangører', 'arrangoer']]}},
     '/catering': {flow:'selskab', start:{f:'Anledning', ny:1, q:'Hvad skal I fejre?', valg:[['Bryllup','Bryllup','','bryllup'], ['Konfirmation','Konfirmation','','selskab'], ['Fødselsdag','Fødselsdag','','selskab'], ['Andet','Andet','','selskab']]}},
     '/lej-stedet': {flow:'selskab', start:{f:'Anledning', ny:1, q:'Hvad skal I holde?', valg:[['Bryllup','Bryllup','','bryllup'], ['Fest','Fest','','selskab'], ['Firmaarrangement','Firmaarrangement','','selskab'], ['Andet','Andet','','selskab']]}},
-    '/virksomheder': {flow:'standard', start:{f:'Anledning', ny:1, q:'Hvad kan vi hjælpe med?', valg:[['Oplæg og workshops','Oplæg og workshops','Kompetenceudvikling','kompetence'], ['En dag hos FAR','En dag hos FAR','Workshop og mad','teambuilding'], ['Mødeforplejning','Mødeforplejning','Kaffe, morgenmad og frokost til mødet','moede'], ['Frokostordning','Frokostordning','Frokost til arbejdspladsen','frokost'], ['Andet','Andet','','standard']]}},
+    '/virksomheder': {flow:'standard', start:{f:'Anledning', ny:1, q:'Hvad kan vi hjælpe med?', valg:[['Oplæg og workshops','Oplæg og workshops','Kompetenceudvikling','kompetence'], ['En dag i køkkenet','En dag i køkkenet','Regenerativ teambuilding','teambuilding'], ['Mødeforplejning','Mødeforplejning','Kaffe, morgenmad og frokost til mødet','moede'], ['Frokostordning','Frokostordning','Frokost til arbejdspladsen','frokost'], ['Andet','Andet','','standard']]}},
     '/teambuilding': {flow:'teambuilding'},
     '/oplaeg-og-workshops': {flow:'kompetence'},
     '/moedeforplejning': {flow:'moede'},

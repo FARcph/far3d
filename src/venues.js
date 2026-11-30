@@ -388,10 +388,10 @@ for (const up of Object.keys(UP)) for (const down of Object.keys(DOWN)) {
   houseLayouts[key] = {
     up, down, primary,
     chip: `${U.name} + ${D.name}`,
-    title: primary ? 'En dag hos FAR' : `${U.name} og ${D.name.toLowerCase()}`,
-    cap: primary ? 'En dag hos FAR · workshop på plateauet, forplejning ved samtalebordet' : `${U.name} på plateauet · ${D.name.toLowerCase()} i restauranten`,
+    title: primary ? 'En dag i køkkenet' : `${U.name} og ${D.name.toLowerCase()}`,
+    cap: primary ? 'En dag i køkkenet · workshop på plateauet, forplejning ved samtalebordet' : `${U.name} på plateauet · ${D.name.toLowerCase()} i restauranten`,
     lead: primary
-      ? 'Teambuilding i Kulturhuset Fabula. Møde og workshop foregår på plateauet. Morgenmad, frokost og kaffe står klar ved samtalebordet lige nedenunder, og trappen fører direkte ned til bordet.'
+      ? 'Regenerativ teambuilding i Kulturhuset Fabula. Møde og workshop foregår på plateauet. Morgenmad, frokost og kaffe står klar ved samtalebordet lige nedenunder, og trappen fører direkte ned til bordet.'
       : `${up === 'workshop' ? 'Workshop ved fire borde' : 'Oplæg med skærm'} på plateauet og forplejning ${D.place} nedenunder. Trappen og vindeltrappen fører direkte ned.`,
     build: () => houseLayout(up, down),
     kpis: i => {
