@@ -22,7 +22,7 @@
   var H = {
     fabula: ['Hos FAR i Fabula', 'Hos os i Fabula', 'Restauranten i Kulturhuset Fabula på Grønttorvet.'],
     palme: ['Palmehuset', 'Palmehuset', 'Drivhuset ved Kulturhuset Fabula. Åbent fra april til oktober.'],
-    lev: ['Levering', 'Levering', 'Vi kommer med maden. Det gør vi som udgangspunkt fra 10.000 kr.'],
+    lev: ['Levering', 'Levering', 'Vi leverer, når I er flere end 15. Transport koster 500 kr.'],
     hent: ['Afhentning', 'Afhentning', 'I henter maden i vores restaurant i Valby.'],
     andet: ['Et andet sted', 'Et andet sted', 'Vi kommer med maden og kokkene.'],
     ved: ['Ved ikke endnu', 'Ved ikke endnu', '']
@@ -53,14 +53,15 @@
     julefrokost: {navn:'Julefrokost', trin:[
       {f:'Antal gaester', q:'Hvor mange bliver I?', h:'Julemenuen er til grupper fra 8 personer.'},
       {f:'Dato og tidsrum', q:'Hvornår vil I holde julefrokost?'},
-      {f:'Hvor', q:'Hos os eller hos jer?', valg:[['Hos FAR i Fabula','Hos os','I vores restaurant i Kulturhuset Fabula.'], ['Levering','Hos jer','Vi leverer maden ud til jer.']]},
+      {f:'Hvor', q:'Hos os eller hos jer?', valg:[['Hos FAR i Fabula','Hos os','I vores restaurant i Kulturhuset Fabula.'], ['Levering','Hos jer','Vi leverer, når I er flere end 15. Transport koster 500 kr.']]},
       {f:'Tilbud paa drikkepakker', q:'Skal vi sende et tilbud på drikkepakker?', h:'Vi har tre drikkepakker, også en uden alkohol.', valg:JANEJ},
       {f:'Besked', q:'Er der mere, vi skal vide?', h:'Fx allergier.'}
     ]},
     teambuilding: {navn:'En dag hos FAR', trin:[
       {f:'Antal gaester', q:'Hvor mange bliver I?', h:CIRKA},
       {f:'Dato og tidsrum', q:'Hvilken dag passer jer?', h:PERIODE},
-      {f:'Besked', q:'Er der mere, vi skal vide?', h:'Fx allergier, eller hvis I vil høre om en anden workshop.'}
+      {f:'Workshop', ny:1, q:'Hvilken køkkenworkshop vil I lave?', h:'Workshoppen er et afbræk efter frokost.', valg:[['Kimchi','Kimchi'], ['Sauerkraut','Sauerkraut'], ['Syltning','Syltning'], ['Kondimenter','Kondimenter'], ['Grøntsagssmagning','Grøntsagssmagning'], ['Ved ikke endnu','Ved ikke endnu']]},
+      {f:'Besked', q:'Er der mere, vi skal vide?', h:'Fx allergier eller ønsker til dagen.'}
     ]},
     moede: {navn:'Mødeforplejning', trin:[
       {f:'Antal gaester', q:'Hvor mange deltager i mødet?', h:CIRKA},
@@ -103,6 +104,14 @@
   ];
   // Siderne. Har en side et første spørgsmål, styrer svaret, hvilket forløb der følger.
   var SIDE = {
+    '/': {flow:'standard', start:{f:'Anledning', ny:1, q:'Hvad er I ude efter?', valg:[
+      ['Selskab eller fest', 'Selskab eller fest', 'Konfirmation, fødselsdag eller en anden fest', 'selskab'],
+      ['Bryllup', 'Bryllup', '', 'bryllup'],
+      ['Julefrokost', 'Julefrokost', '', 'julefrokost'],
+      ['En dag hos FAR', 'En dag hos FAR', 'Teambuilding med køkkenworkshop', 'teambuilding'],
+      ['Mødeforplejning', 'Mødeforplejning', 'Kaffe, morgenmad og frokost til mødet', 'moede'],
+      ['Frokostordning', 'Frokostordning', 'Frokost til arbejdspladsen', 'frokost'],
+      ['Arrangement', 'Talk, workshop eller festival', 'Til arrangører', 'arrangoer']]}},
     '/catering': {flow:'selskab', start:{f:'Anledning', ny:1, q:'Hvad skal I fejre?', valg:[['Bryllup','Bryllup','','bryllup'], ['Konfirmation','Konfirmation','','selskab'], ['Fødselsdag','Fødselsdag','','selskab'], ['Andet','Andet','','selskab']]}},
     '/lej-stedet': {flow:'selskab', start:{f:'Anledning', ny:1, q:'Hvad skal I holde?', valg:[['Bryllup','Bryllup','','bryllup'], ['Fest','Fest','','selskab'], ['Firmaarrangement','Firmaarrangement','','selskab'], ['Andet','Andet','','selskab']]}},
     '/virksomheder': {flow:'standard', start:{f:'Anledning', ny:1, q:'Hvad kan vi hjælpe med?', valg:[['En dag hos FAR','En dag hos FAR','Workshop og mad','teambuilding'], ['Mødeforplejning','Mødeforplejning','Kaffe, morgenmad og frokost til mødet','moede'], ['Frokostordning','Frokostordning','Frokost til arbejdspladsen','frokost'], ['Andet','Andet','','standard']]}},
@@ -124,7 +133,7 @@
 
     // Menuens Forespørg-knap fører til formularen på samme side, når siden har en.
     [].forEach.call(document.querySelectorAll('a[href]'), function(a){
-      if (/^\/catering(#forespoergsel)?$/.test(a.getAttribute('href')) && /^\s*Forespørg\s*$/i.test(a.textContent)) a.setAttribute('href', '#forespoergsel');
+      if (/^\/(catering)?#forespoergsel$|^\/catering$/.test(a.getAttribute('href')) && /^\s*Forespørg\s*$/i.test(a.textContent)) a.setAttribute('href', '#forespoergsel');
     });
 
     var sti = location.pathname.replace(/\/+$/, '') || '/';

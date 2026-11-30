@@ -1,16 +1,19 @@
 import { createViewer, W } from './engine.js';
 import { huset } from './venues.js';
 
-// Dagbygger til virksomheder (Gustav 30/11): programmet ligger fast, og man vælger kun antal og en af FARs køkkenworkshops.
+// Dagbygger til virksomheder (Gustav 30/11): programmet ligger fast, og man vælger kun antal og en af FARs køkkenworkshops
+// (kimchi, sauerkraut, syltning, kondimenter eller grøntsagssmagning).
 // Sankning, urter og te, vinsmagning, Palmehuset og valg af varighed og mad er taget ud for at holde kombinationerne nede.
 // Indholdet kommer fra "Teambuilding til virksomheder" (Thor og Anders), "FAR services" og Gustav 30/11. Ret teksterne her.
+const GLAS = 'Et afbræk, hvor I laver noget med hænderne sammen med vores kokke og tager glassene med hjem.';
 export const WORKSHOPS = {
-  kimchi: { navn: 'Kimchi' },
-  sauerkraut: { navn: 'Sauerkraut' },
-  syltning: { navn: 'Syltning' },
-  kondimenter: { navn: 'Kondimenter' },
+  kimchi: { navn: 'Kimchi', tekst: GLAS },
+  sauerkraut: { navn: 'Sauerkraut', tekst: GLAS },
+  syltning: { navn: 'Syltning', tekst: GLAS },
+  kondimenter: { navn: 'Kondimenter', tekst: GLAS },
+  // Gustav 30/11: grøntsagssmagning med i byggeren
+  groentsagssmagning: { navn: 'Grøntsagssmagning', tekst: 'Et afbræk, hvor I smager jer igennem sæsonens grøntsager sammen med vores kokke.' },
 };
-const WORKSHOP_TEKST = 'Et afbræk, hvor I laver noget med hænderne sammen med vores kokke og tager glassene med hjem.';
 export const DAG = { navn: 'Hel dag', tid: '09.00-16.30', sted: 'Kulturhuset Fabula' };
 const MAKS_WORKSHOP = 24;
 
@@ -37,7 +40,7 @@ export function program(s) {
     { tid: '09.30', navn: 'Rundvisning', tekst: 'Grønttorvet, Kulturhuset Fabula og FAR.', sted: 'Huset', view: 'persp' },
     { tid: '10.30', navn: 'Jeres eget møde', tekst: 'Plateauet med stor skærm til oplæg eller møde.', sted: 'Plateauet', view: 'op' },
     { tid: '12.00', navn: 'Frokost', tekst: 'Sæsonens grøntsager, og vi fortæller om maden.', sted: ned, view: 'ned' },
-    { tid: '13.00', navn: `Køkkenworkshop: ${w.navn.toLowerCase()}`, tekst: WORKSHOP_TEKST, sted: 'Plateauet', view: 'op' },
+    { tid: '13.00', navn: `Køkkenworkshop: ${w.navn.toLowerCase()}`, tekst: w.tekst, sted: 'Plateauet', view: 'op' },
     { tid: '14.30', navn: 'Jeres egen tid', tekst: 'Til mødet, en pause eller en tur rundt på Grønttorvet.', sted: 'Plateauet', view: 'op', fri: true },
     { tid: '16.00', navn: 'Kaffe og kage', tekst: 'Hjemmebagt kage og kaffe.', sted: ned, view: 'ned' },
     { tid: '16.30', navn: 'Farvel', tekst: 'Tak for i dag.', sted: 'Huset', view: 'persp' },
@@ -84,7 +87,7 @@ export function mountDag(root) {
     valg.append(gruppe('Hvor mange er I?', antal));
     const ws = el('div', 'dag-chips');
     for (const [k, v] of Object.entries(WORKSHOPS)) ws.append(knap(v.navn, s.workshop === k, () => { s.workshop = k; tegn(); }));
-    const note = el('p', 'dag-note'); note.textContent = WORKSHOP_TEKST;
+    const note = el('p', 'dag-note'); note.textContent = w.tekst;
     valg.append(gruppe('Vælg jeres køkkenworkshop', ws, note));
     const fast = el('p', 'dag-note');
     fast.textContent = `${DAG.navn} fra ${DAG.tid.replace('-', ' til ')} i ${DAG.sted}. Morgenmad, rundvisning, frokost og kaffe er med, og der er tid til jeres eget møde.`;
