@@ -22,9 +22,9 @@
   var H = {
     fabula: ['Hos FAR i Fabula', 'Hos os i Fabula', 'Restauranten i Kulturhuset Fabula på Grønttorvet.'],
     palme: ['Palmehuset', 'Palmehuset', 'Drivhuset ved Kulturhuset Fabula. Åbent fra april til oktober.'],
-    lev: ['Levering', 'Levering', 'Vi leverer fra 15 personer. Transport koster 500 kr. i København og 1.000 kr. på resten af Sjælland. På Fyn og i Jylland koster den 2.500 kr.'],
+    lev: ['Levering', 'Levering', 'Vi leverer fra 15 personer. Transport koster 500 kr. i København og omegn (postnr. 1000-2999) og 1.000 kr. på resten af Sjælland. På Fyn og i Jylland koster den fra 2.500 kr.'],
     hent: ['Afhentning', 'Afhentning', 'I henter maden i vores restaurant i Valby.'],
-    andet: ['Et andet sted', 'Et andet sted', 'Vi kommer med maden og kokkene. Transport koster 500 kr. i København og 1.000 kr. på resten af Sjælland. På Fyn og i Jylland koster den 2.500 kr.'],
+    andet: ['Et andet sted', 'Et andet sted', 'Vi kommer med maden og kokkene. Transport koster 500 kr. i København og omegn (postnr. 1000-2999) og 1.000 kr. på resten af Sjælland. På Fyn og i Jylland koster den fra 2.500 kr.'],
     ved: ['Ved ikke endnu', 'Ved ikke endnu', '']
   };
   var PERIODE = 'Ligger datoen ikke fast, så skriv en periode.';
@@ -53,7 +53,7 @@
     julefrokost: {navn:'Julefrokost', trin:[
       {f:'Antal gaester', q:'Hvor mange bliver I?', h:'Julemenuen er til grupper fra 8 personer.'},
       {f:'Dato og tidsrum', q:'Hvornår vil I holde julefrokost?'},
-      {f:'Hvor', q:'Hos os eller hos jer?', valg:[['Hos FAR i Fabula','Hos os','I vores restaurant i Kulturhuset Fabula.'], ['Levering','Hos jer','Vi leverer fra 15 personer. Transport koster 500 kr. i København og 1.000 kr. på resten af Sjælland. På Fyn og i Jylland koster den 2.500 kr.']]},
+      {f:'Hvor', q:'Hos os eller hos jer?', valg:[['Hos FAR i Fabula','Hos os','I vores restaurant i Kulturhuset Fabula.'], ['Levering','Hos jer','Vi leverer fra 15 personer. Transport koster 500 kr. i København og omegn (postnr. 1000-2999) og 1.000 kr. på resten af Sjælland. På Fyn og i Jylland koster den fra 2.500 kr.']]},
       {f:'Tilbud paa drikkepakker', q:'Skal vi sende et tilbud på drikkepakker?', h:'Vi har tre drikkepakker, også en uden alkohol.', valg:JANEJ},
       {f:'Besked', q:'Er der mere, vi skal vide?', h:'Fx allergier.'}
     ]},
