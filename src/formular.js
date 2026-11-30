@@ -81,6 +81,17 @@
       {f:'Dato og tidsrum', q:'Hvornår vil I starte?'},
       {f:'Besked', q:'Er der mere, vi skal vide?', h:'Fx allergier eller hvor I holder til.'}
     ]},
+    kompetence: {navn:'Oplæg og workshops', trin:[
+      {f:'Format', ny:1, q:'Hvad er I interesseret i?', valg:[
+        ['Oplæg','Oplæg','Om madsystemet og de gårde, vi køber hos.'],
+        ['Workshop','Workshop','To timer i køkkenet med kimchi, sauerkraut, syltning eller kondimenter.'],
+        ['Forløb over flere gange','Forløb over flere gange','For jer, der selv arbejder med mad.'],
+        ['Ved ikke endnu','Ved ikke endnu','']]},
+      {f:'Antal gaester', q:'Hvor mange deltager?', h:CIRKA},
+      {f:'Dato og tidsrum', q:'Hvornår passer det jer?', h:PERIODE},
+      {f:'Hvor', q:'Hos os eller hos jer?', valg:[['Hos FAR i Fabula','Hos os','På plateauet i Kulturhuset Fabula, hvor der er plads til 24.'], ['Et andet sted','Hos jer','Vi kommer ud til jer.']]},
+      {f:'Besked', q:'Fortæl os lidt om jer', h:'Fx hvad I arbejder med, og hvad I gerne vil have med hjem.'}
+    ]},
     arrangoer: {navn:'Arrangører', trin:[
       {f:'Format', ny:1, q:'Hvad skal vi lave?', valg:[['Talk eller workshop','Talk eller workshop'], ['Festival eller madbod','Festival eller madbod'], ['Pop-up','Pop-up'], ['Andet','Andet']]},
       {f:'Dato og tidsrum', q:'Hvornår er arrangementet?', h:PERIODE},
@@ -108,14 +119,16 @@
       ['Selskab eller fest', 'Selskab eller fest', 'Konfirmation, fødselsdag eller en anden fest', 'selskab'],
       ['Bryllup', 'Bryllup', '', 'bryllup'],
       ['Julefrokost', 'Julefrokost', '', 'julefrokost'],
+      ['Oplæg og workshops', 'Oplæg og workshops', 'Kompetenceudvikling for medarbejdere', 'kompetence'],
       ['En dag hos FAR', 'En dag hos FAR', 'Teambuilding med køkkenworkshop', 'teambuilding'],
       ['Mødeforplejning', 'Mødeforplejning', 'Kaffe, morgenmad og frokost til mødet', 'moede'],
       ['Frokostordning', 'Frokostordning', 'Frokost til arbejdspladsen', 'frokost'],
       ['Arrangement', 'Talk, workshop eller festival', 'Til arrangører', 'arrangoer']]}},
     '/catering': {flow:'selskab', start:{f:'Anledning', ny:1, q:'Hvad skal I fejre?', valg:[['Bryllup','Bryllup','','bryllup'], ['Konfirmation','Konfirmation','','selskab'], ['Fødselsdag','Fødselsdag','','selskab'], ['Andet','Andet','','selskab']]}},
     '/lej-stedet': {flow:'selskab', start:{f:'Anledning', ny:1, q:'Hvad skal I holde?', valg:[['Bryllup','Bryllup','','bryllup'], ['Fest','Fest','','selskab'], ['Firmaarrangement','Firmaarrangement','','selskab'], ['Andet','Andet','','selskab']]}},
-    '/virksomheder': {flow:'standard', start:{f:'Anledning', ny:1, q:'Hvad kan vi hjælpe med?', valg:[['En dag hos FAR','En dag hos FAR','Workshop og mad','teambuilding'], ['Mødeforplejning','Mødeforplejning','Kaffe, morgenmad og frokost til mødet','moede'], ['Frokostordning','Frokostordning','Frokost til arbejdspladsen','frokost'], ['Andet','Andet','','standard']]}},
+    '/virksomheder': {flow:'standard', start:{f:'Anledning', ny:1, q:'Hvad kan vi hjælpe med?', valg:[['Oplæg og workshops','Oplæg og workshops','Kompetenceudvikling','kompetence'], ['En dag hos FAR','En dag hos FAR','Workshop og mad','teambuilding'], ['Mødeforplejning','Mødeforplejning','Kaffe, morgenmad og frokost til mødet','moede'], ['Frokostordning','Frokostordning','Frokost til arbejdspladsen','frokost'], ['Andet','Andet','','standard']]}},
     '/teambuilding': {flow:'teambuilding'},
+    '/oplaeg-og-workshops': {flow:'kompetence'},
     '/moedeforplejning': {flow:'moede'},
     '/frokostordning': {flow:'frokost'},
     '/saesonens-middag': {flow:'julefrokost'},
