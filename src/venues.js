@@ -375,8 +375,8 @@ const PROGRAM = [
   ['09.30', 'Rundvisning: Grønttorvet, Kulturhuset Fabula og FAR', 'Huset', 'persp'],
   ['10.30', 'Jeres eget møde', 'Plateauet', 'op'],
   ['12.00', 'Frokost af sæsonens grøntsager, og vi fortæller om maden', 'Samtalebordet', 'ned'],
-  ['13.00', 'Workshop del 1: introduktion til sankning', 'Plateauet', 'op'],
-  ['14.30', 'Workshop del 2: smagning af urter og te', 'Plateauet', 'op'],
+  ['13.00', 'Køkkenworkshop: kimchi, sauerkraut, syltning eller kondimenter', 'Plateauet', 'op'],
+  ['14.30', 'Jeres egen tid til møde eller pause', 'Plateauet', 'op'],
   ['16.00', 'Kaffe og kage', 'Samtalebordet', 'ned'],
   ['16.30', 'Farvel med en lille goodiebag', 'Huset', 'persp'],
 ];
